@@ -1,0 +1,7 @@
+.git
+.github
+.vscode
+app/
+db/
+mta_archives/
+EOF

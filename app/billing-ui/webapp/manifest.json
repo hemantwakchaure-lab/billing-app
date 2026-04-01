@@ -1,0 +1,60 @@
+{
+  "_version": "1.83.0",
+  "sap.app": {
+    "id": "billing.billingui",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/billing/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.01"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+"sap.ui5":{
+  "flexEnabled": true,
+  "dependencies": {
+    "minUI5Version": "1.146.0",
+    "libs": {
+      "sap.m": {},
+      "sap.ui.core": {},
+      "sap.fe.templates": {}
+    }
+  },
+  "contentDensities": {
+    "compact": true,
+    "cozy": true
+  },
+  "models": {
+    "": {
+      "dataSource": "mainService",
+      "settings": {
+        "operationMode": "Server"
+      }
+    },
+    "kpiModel": {
+      "type": "sap.ui.model.json.JSONModel"
+    }
+  },
+  "routing": {
+    "routes": [],
+    "targets": {}
+  }
+}
+}

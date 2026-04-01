@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AI Billing Copilot</title>
+  <script src="https://sapui5.hana.ondemand.com/resources/sap-ui-core.js"
+    id="sap-ui-bootstrap"
+    data-sap-ui-theme="sap_horizon"
+    data-sap-ui-libs="sap.m"
+    data-sap-ui-async="true">
+  </script>
+</head>
+
+<body class="sapUiBody" id="content"></body>
+
+<script>
+sap.ui.getCore().attachInit(function () {
+
+  const oInput = new sap.m.Input({
+    placeholder: "Ask about billing...",
+    width: "100%"
+  });
+
+  const oChat = new sap.m.TextArea({
+    width: "100%",
+    rows: 15,
+    editable: false
+  });
+
+  const oButton = new sap.m.Button({
+    text: "Ask AI",
+    press: async function () {
+
+      const query = oInput.getValue();
+
+      const response = await fetch('/odata/v4/billing/askAI', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query })
+      });
+
+      const result = await response.json();
+      const answer = result.value;
+      oChat.setValue(
+  oChat.getValue() + "\n\n👤 " + query + "\n🤖 " + answer
+);
+
+      oInput.setValue("");
+    }
+  });
+
+  const page = new sap.m.Page({
+    title: "💬 AI Billing Copilot",
+    content: [
+      oChat,
+      oInput,
+      oButton
+    ]
+  });
+
+  new sap.m.App({
+    pages: [page]
+  }).placeAt("content");
+
+});
+</script>
+</html>

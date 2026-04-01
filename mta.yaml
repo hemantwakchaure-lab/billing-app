@@ -1,0 +1,15 @@
+_schema-version: "3.1"
+ID: billing-ai-app
+version: 1.0.0
+
+modules:
+  - name: billing-ai-srv
+    type: nodejs
+    path: srv
+    parameters:
+      memory: 256M
+      disk-quota: 512M
+    build-parameters:
+      builder: custom
+      commands: []
+      supported-platforms: []
